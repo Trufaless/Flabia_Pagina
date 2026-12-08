@@ -1,0 +1,812 @@
+:root {
+  --bg-dark: #162822;
+  --bg-light: #F8F5F0;
+  --bg-cream-alt: #EFECE6;
+  --accent-terracotta: #B85D3B;
+  --accent-terracotta-hover: #9E4C2E;
+  --accent-gold: #C69C6D;
+  --text-light: #F8F5F0;
+  --text-muted-light: rgba(248, 245, 240, 0.84);
+  --text-dark: #1C1B18;
+  --text-muted-dark: #545047;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Caveat', cursive;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   SELECTOR DE IDIOMA FLOTANTE
+========================================= */
+.lang-switch {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.5rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(22, 40, 34, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(198, 156, 109, 0.35);
+}
+
+.lang-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted-light);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.lang-btn.active,
+.lang-btn:hover {
+  color: var(--accent-gold);
+}
+
+.lang-sep {
+  color: rgba(248, 245, 240, 0.35);
+  font-size: 0.75rem;
+}
+
+/* =========================================
+   CONTENEDORES Y ENCABEZADOS GENERALES
+========================================= */
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-header {
+  max-width: 780px;
+  margin: 0 auto 3.5rem;
+  text-align: center;
+}
+
+.section-header.light {
+  color: var(--text-light);
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  margin-bottom: 0.75rem;
+}
+
+.section-tag.gold {
+  color: var(--accent-gold);
+}
+
+.section-header h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.15;
+  margin-bottom: 0.9rem;
+}
+
+.section-header p {
+  font-size: 1rem;
+  color: var(--text-muted-dark);
+}
+
+.section-header.light p {
+  color: var(--text-muted-light);
+}
+
+.lead-text {
+  font-family: var(--font-serif);
+  font-size: 1.45rem !important;
+  font-weight: 600;
+  color: var(--bg-dark) !important;
+}
+
+/* =========================================
+   HERO SECTION (INTACTO)
+========================================= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--text-light);
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=2000&q=85');
+  background-size: cover;
+  background-position: center 40%;
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(22, 40, 34, 0.45) 0%,
+    rgba(22, 40, 34, 0.58) 50%,
+    rgba(16, 29, 25, 0.90) 100%
+  );
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 3rem 2rem 2.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-main {
+  margin: auto 0;
+  text-align: center;
+  max-width: 780px;
+  align-self: center;
+  padding-top: 2rem;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 1.25rem;
+}
+
+.hero-title {
+  font-family: "Caveat", cursive;
+  font-size: clamp(3.6rem, 8vw, 6rem);
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.02;
+  color: var(--text-light);
+  margin-bottom: 1.35rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 500;
+  color: var(--text-muted-light);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+
+.btn-primary {
+  display: inline-block;
+  align-items: center;
+  align-content: center;
+  padding: 1rem 2.4rem;
+  background-color: var(--accent-terracotta);
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-terracotta-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.hero-bottom {
+  width: 100%;
+  padding-top: 2rem;
+}
+
+.hero-divider {
+  border: none;
+  height: 1px;
+  background: #99650ac9;
+  margin-bottom: 2rem;
+}
+
+.hero-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 35px;
+}
+
+.info-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.info-value {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--text-light);
+}
+
+/* =========================================
+   BLOQUE 1: INVITACIÓN AL RETIRO
+========================================= */
+.trip-section {
+  padding: 6.5rem 0;
+  background-color: var(--bg-light);
+}
+
+.invitation-wrapper {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.invitation-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.3vw, 1.65rem);
+  line-height: 1.6;
+  color: var(--text-dark);
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.key-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.pillar-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(22, 40, 34, 0.1);
+  border-radius: 10px;
+  padding: 1.65rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.pillar-card.extension-card {
+  background-color: rgba(184, 93, 59, 0.07);
+  border-color: rgba(184, 93, 59, 0.35);
+}
+
+.pillar-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+}
+
+.pillar-card strong {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--bg-dark);
+}
+
+.pillar-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted-dark);
+}
+
+/* =========================================
+   BLOQUE 2: PARA QUÉ MUJER ES ESTE VIAJE
+========================================= */
+.audience-section {
+  padding: 6rem 0;
+  background-color: var(--bg-cream-alt);
+}
+
+.audience-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.audience-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.audience-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(22, 40, 34, 0.08);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+}
+
+.audience-num {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--accent-terracotta);
+  line-height: 1.2;
+}
+
+.audience-list p {
+  font-size: 0.98rem;
+  color: var(--text-dark);
+}
+
+.freedom-banner {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  border: 1px solid rgba(198, 156, 109, 0.3);
+}
+
+.freedom-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 0.75rem;
+}
+
+.freedom-banner h3 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.freedom-banner p {
+  font-size: 0.98rem;
+  color: var(--text-muted-light);
+  line-height: 1.75;
+}
+
+/* =========================================
+   BLOQUE 3: QUÉ HAREMOS
+========================================= */
+.practices-section {
+  padding: 6rem 0;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.practices-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.practice-card {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(198, 156, 109, 0.24);
+  border-radius: 10px;
+  padding: 2rem 1.75rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.practice-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-gold);
+}
+
+.practice-icon {
+  display: inline-block;
+  color: var(--accent-gold);
+  font-size: 1.1rem;
+  margin-bottom: 0.85rem;
+}
+
+.practice-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+}
+
+.practice-card p {
+  font-size: 0.94rem;
+  color: var(--text-muted-light);
+  line-height: 1.65;
+}
+
+/* =========================================
+   BLOQUE 4: SOBRE MÍ
+========================================= */
+.about-section {
+  padding: 6.5rem 0;
+  background-color: var(--bg-light);
+}
+
+.story-editorial {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.story-block {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(22, 40, 34, 0.09);
+  border-radius: 10px;
+  padding: 2.25rem 2.5rem;
+}
+
+.story-block p {
+  color: #3F3C35;
+  font-size: 1rem;
+  line-height: 1.82;
+  margin-bottom: 1.15rem;
+}
+
+.story-block p:last-child {
+  margin-bottom: 0;
+}
+
+.editorial-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  line-height: 1.45;
+  color: var(--accent-terracotta);
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border-top: 1px solid rgba(184, 93, 59, 0.25);
+  border-bottom: 1px solid rgba(184, 93, 59, 0.25);
+}
+
+/* =========================================
+   BLOQUE 5: MI CONEXIÓN CON PERÚ Y ACOMPAÑA
+========================================= */
+.connection-section {
+  padding: 6.5rem 0;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.timeline-story {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.timeline-chapter {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 2rem;
+  background-color: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(198, 156, 109, 0.22);
+  border-radius: 12px;
+  padding: 2.5rem;
+}
+
+.chapter-marker {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(198, 156, 109, 0.25);
+  padding-right: 1.5rem;
+}
+
+.chapter-year {
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent-gold);
+  margin-bottom: 0.4rem;
+}
+
+.chapter-place {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted-light);
+}
+
+.chapter-body p {
+  font-size: 0.98rem;
+  color: var(--text-muted-light);
+  line-height: 1.8;
+  margin-bottom: 1.15rem;
+}
+
+.chapter-body p:last-child {
+  margin-bottom: 0;
+}
+
+.chapter-body .highlight-paragraph {
+  color: var(--text-light);
+  font-weight: 500;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(198, 156, 109, 0.2);
+}
+
+.accompaniment-box {
+  max-width: 880px;
+  margin: 2.5rem auto 0;
+  padding: 2.25rem 2.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(198, 156, 109, 0.45);
+  background: linear-gradient(135deg, rgba(198, 156, 109, 0.12), rgba(184, 93, 59, 0.08));
+  text-align: center;
+}
+
+.spirit-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 0.45rem;
+}
+
+.accompaniment-box h3 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--text-light);
+  margin-bottom: 0.65rem;
+}
+
+.accompaniment-box p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--text-muted-light);
+  font-size: 0.98rem;
+}
+
+/* =========================================
+   BLOQUE 6: LOGÍSTICA Y ALOJAMIENTO
+========================================= */
+.logistics-section {
+  padding: 6.5rem 0;
+  background-color: var(--bg-light);
+}
+
+.logistics-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.logistics-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.info-box {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(22, 40, 34, 0.1);
+  border-radius: 12px;
+  padding: 2.25rem;
+}
+
+.info-box h3 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  color: var(--bg-dark);
+  margin-bottom: 1.25rem;
+}
+
+.clean-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.clean-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  color: #3F3C35;
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+
+.check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent-terracotta);
+  font-weight: 700;
+}
+
+.cross-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: #8A8377;
+  font-weight: 600;
+}
+
+.room-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.room-pill {
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  background-color: var(--bg-cream-alt);
+  border: 1px solid rgba(22, 40, 34, 0.12);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--bg-dark);
+}
+
+/* =========================================
+   BLOQUE 7: CONTACTO
+========================================= */
+.contact-section {
+  padding: 5.5rem 0;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.contact-grid {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.contact-card {
+  display: block;
+  text-decoration: none;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(198, 156, 109, 0.28);
+  border-radius: 12px;
+  padding: 2rem 1.75rem;
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-gold);
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.contact-value {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--text-light);
+  margin-top: 0.25rem;
+}
+
+/* =========================================
+   RESPONSIVE (TABLET Y MÓVIL)
+========================================= */
+@media (max-width: 960px) {
+  .key-pillars,
+  .audience-layout,
+  .practices-grid,
+  .logistics-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-chapter {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .chapter-marker {
+    border-right: none;
+    border-bottom: 1px solid rgba(198, 156, 109, 0.25);
+    padding-right: 0;
+    padding-bottom: 0.85rem;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content {
+    padding: 2.5rem 1.5rem 2rem;
+  }
+
+  .hero-info-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .info-item {
+    padding-bottom: 0.75rem;
+    margin-bottom: 0;
+    border-bottom: 1px solid rgba(248, 245, 240, 0.08);
+  }
+
+  .info-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .container {
+    padding: 0 1.35rem;
+  }
+
+  .trip-section,
+  .audience-section,
+  .practices-section,
+  .about-section,
+  .connection-section,
+  .logistics-section,
+  .contact-section {
+    padding: 4.25rem 0;
+  }
+
+  .story-block,
+  .timeline-chapter,
+  .info-box {
+    padding: 1.65rem 1.35rem;
+  }
+}
